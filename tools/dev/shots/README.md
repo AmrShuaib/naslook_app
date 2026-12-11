@@ -10,6 +10,7 @@ tools/dev/shots/run.sh              # كل المشاهد بدقة 2x إلى .sc
 tools/dev/shots/run.sh dev 1 map    # المشاهد التي في اسمها map فقط، بدقة 1x للمراجعة السريعة
 REBUILD=1 tools/dev/shots/run.sh    # بعد أي تغيير في lib/
 node tools/dev/shots/sheet.mjs sheet.png 0.72 a.png b.png c.png   # ورقة مراجعة تصفّ لقطات في صف
+node tools/dev/shots/pdf.mjs .scratch/shots/out docs/reports/x.pdf  # العشرون المختارة في ملف PDF واحد (فهرس ثم شاشة لكل صفحة)
 ```
 
 السكربت يبني نسخة الويب بـ`NASLIFE_API_BASE=http://127.0.0.1:8090` (مرة واحدة)، يشغّل `tools/dev/mockapi.mjs` على 8090 وخادم الملفات على 8091، ثم يوقفهما عند الانتهاء. الدقة 2x تعطي 880×1912، و3x تعطي 1320×2868 (مقاس متجر أبل 6.9 إنش).
