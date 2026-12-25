@@ -20,4 +20,9 @@ for _ in $(seq 1 60); do
   curl -sf -o /dev/null http://127.0.0.1:8090/settings/public && curl -sf -o /dev/null http://127.0.0.1:8091/flutter_bootstrap.js && break
   python3 -c "import time; time.sleep(0.25)"
 done
-SHOTS_WORK="$S" node "$REPO/tools/dev/shots/shots.mjs" "${1:-out}" "${2:-2}" "${@:3}"
+# SHOTS_SCRIPT=clips.mjs يسجّل لقطات الفيديو بدل الصور: run.sh [مجلد الإخراج=clips] [أجزاء من أسماء المشاهد...]
+if [ "${SHOTS_SCRIPT:-shots.mjs}" = clips.mjs ]; then
+  SHOTS_WORK="$S" node "$REPO/tools/dev/shots/clips.mjs" "${1:-clips}" "${@:2}"
+else
+  SHOTS_WORK="$S" node "$REPO/tools/dev/shots/shots.mjs" "${1:-out}" "${2:-2}" "${@:3}"
+fi

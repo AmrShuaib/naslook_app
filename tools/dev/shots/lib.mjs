@@ -41,7 +41,7 @@ const BIZ = {
   'biz-ikea': { name: 'Dar Alathath', nameAr: 'دار الأثاث', sector: 'أثاث ومفروشات', description: 'أثاث ومستلزمات منزلية بتصاميم عملية.', address: 'شارع التحلية، جدة', color: '#0058A3', verified: true, rating: 4.2, ratingCount: 64, followers: 230, website: null, logoUrl: null, coverUrl: null },
   'biz-starbucks': { name: 'Qahwa Truck', nameAr: 'عربة القهوة', sector: 'عربة قهوة متنقلة', description: 'قهوة مختصة على عجلات، كل يوم في حي.', address: 'متنقلة · جدة', color: '#1E3932', verified: false, rating: 4.9, ratingCount: 33, followers: 150, website: null, logoUrl: null, coverUrl: M('cup.jpg') },
 };
-const NAME_SWAP = [['برو 92', 'قهوة ناس لايف'], ['Brew 92', 'Naslife Cafe'], ['Brew92', 'Naslife Cafe'], ['brew92.com', 'naslife.app'], ['أوفردوز', 'محمصة المرسى'], ['هاف مليون', 'بيت الكبسة'], ['ثري بروز', 'مخبز الروضة'], ['فوكس سينما', 'سينما الواجهة'], ['هيلتون جدة', 'فندق البحر'], ['لومي لتأجير السيارات', 'الساحل لتأجير السيارات'], ['إيكيا', 'دار الأثاث'], ['IKEA', 'Dar Alathath'], ['ستاربكس', 'عربة القهوة']];
+const NAME_SWAP = [['برو 92', 'قهوة ناس لايف'], ['Brew 92', 'Naslife Cafe'], ['Brew92', 'Naslife Cafe'], ['brew92.com', 'naslife.app'], ['أوفردوز', 'محمصة المرسى'], ['هاف مليون', 'بيت الكبسة'], ['ثري بروز', 'مخبز الروضة'], ['فوكس سينما', 'سينما الواجهة'], ['هيلتون جدة', 'فندق البحر'], ['لومي لتأجير السيارات', 'الساحل لتأجير السيارات'], ['إيكيا', 'دار الأثاث'], ['IKEA', 'Dar Alathath'], ['ستاربكس', 'عربة القهوة'], ['مكتبة BILLY', 'لاتيه'], ['كرسي POÄNG', 'V60 تقطير'], ['طاولة LACK', 'كولد برو'], ['BILLY', 'لاتيه'], ['POÄNG', 'V60'], ['LACK', 'كولد برو']];
 const isBiz = (o) => o && typeof o === 'object' && typeof o.id === 'string' && o.id.startsWith('biz-') && ('category' in o || 'nameAr' in o);
 function fixBiz(o) { const x = BIZ[o.id]; if (!x) return o; Object.assign(o, x); if ('distanceKm' in o && o.lat != null) o.distanceKm = km(HERE, o); return o; }
 // يمشي على أي رد: يبدّل الأسماء، ويطبّق بيانات الدوائر المنسّقة، ويحذف من القوائم الدوائر غير المنسّقة
@@ -64,7 +64,7 @@ const post = (n, o) => ({ id: pid(n), user: o.user, kind: o.kind || 'image', med
 export const POSTS = [
   post(1, { user: noura, media: 'lagoon.jpg', caption: 'هدوء البحر قبل الغروب', place: 'الروضة', lat: 21.5721, lng: 39.1467, ago: 35, likes: 24, views: 310 }),
   post(2, { user: sara, media: 'pour.jpg', more: ['latte.jpg', 'cup.jpg'], caption: 'قهوة الصباح في الروضة', place: 'الروضة', lat: 21.5731, lng: 39.1459, ago: 80, likes: 12, views: 140 }),
-  post(3, { user: khalid, kind: 'text', bg: '#0275FD', caption: 'لا أجمل من الهدوء بعد يوم عاصف', overlays: [{ type: 'text', text: 'لا أجمل من الهدوء\nبعد يوم عاصف', x: 0.5, y: 0.45, scale: 1.5, rot: 0, color: '#FFFFFF', bg: null, align: 'center', font: 'bold' }], place: 'الروضة', lat: 21.5716, lng: 39.1446, ago: 150, likes: 8 }),
+  post(3, { user: khalid, kind: 'text', bg: '#0275FD', caption: 'لا أجمل من الهدوء بعد يوم عاصف', overlays: [{ type: 'text', text: 'لا أجمل من الهدوء\nبعد يوم عاصف', x: 0.5, y: 0.45, scale: 1.5, rot: 0, color: '#FFFFFF', bg: null, align: 'center', font: 'bold' }], place: 'الزهراء', lat: 21.5762, lng: 39.1418, ago: 150, likes: 8 }),
   post(4, { user: fahad, media: 'balad.jpg', more: ['gate.jpg'], caption: 'رواشين جدة التاريخية', place: 'البلد', lat: 21.4858, lng: 39.1869, ago: 200, likes: 31, views: 420 }),
   post(5, { user: reem, media: 'croissants.jpg', caption: 'كرواسون طازج من الفرن', place: 'الروضة', lat: 21.5736, lng: 39.1437, ago: 260, likes: 9 }),
   post(6, { user: khalid, media: 'road.jpg', caption: 'طريق العودة', place: 'طريق المدينة', lat: 21.5861, lng: 39.1689, ago: 320, likes: 4 }),
@@ -76,7 +76,7 @@ export const POSTS = [
 // ---------- السوق: من بيانات التمهيد الحقيقية (العناوين والأسعار والصور) لبائعي جدة
 const sellerOf = Object.fromEntries(SELLERS.map((s, i) => [s.nick, { ...s, id: 'SB' + String(100 + i).padStart(7, '0') }]));
 const lid = (n) => `44444444-4444-4444-8444-0000000000${String(n).padStart(2, '0')}`;
-const PICK = ['sukkari-dates-3kg', 'rose-bouquet-25', 'product-photo-session', 'v60-starter-kit', 'kabsa-tray-large', 'ceramic-mug-set', 'saudi-coffee-blend', 'monstera-large', 'oud-gift-set', 'birthday-cake-custom', 'resin-tray-set', 'laptop-screen-replace', 'dried-flowers-vase', 'cold-brew-bottles'];
+const PICK = ['sukkari-dates-3kg', 'rose-bouquet-25', 'chemex-6cup', 'v60-starter-kit', 'kabsa-tray-large', 'ceramic-mug-set', 'majdool-box-1kg', 'monstera-large', 'oud-gift-set', 'birthday-cake-custom', 'resin-tray-set', 'laptop-screen-replace', 'dried-flowers-vase', 'cold-brew-bottles'];
 const AREA_ROT = ['الروضة، جدة', 'الزهراء، جدة', 'الخالدية، جدة', 'السلامة، جدة', 'الشاطئ، جدة', 'الحمراء، جدة', 'النزهة، جدة'];
 export const MARKET = PICK.map((slug, i) => {
   const l = LISTINGS.find((x) => x.slug === slug); if (!l) throw new Error('no seed listing ' + slug);
@@ -199,7 +199,9 @@ const pattern = [
   [/^GET \/mapposts\/([0-9a-f-]{36})$/, (j, u, m) => byId(POSTS)(m[1]) ?? j],
   [/^GET \/market\/([0-9a-f-]{36})$/, (j, u, m) => byId(MARKET)(m[1]) ?? j],
   [/^GET \/events\/([0-9a-f-]{36})$/, (j, u, m) => byId(EVENTS)(m[1]) ?? j],
+  [/^GET \/moments\/([0-9a-f-]{36})\/reactions$/, (j, u, m) => (byId(POSTS)(m[1]) ? { counts: REACTS, mine: null } : j)],
 ];
+const REACTS = { '😍': 12, '😂': 3, '🔥': 7, '👏': 5 };
 export const overrides = { exact, pattern };
 
 function fetchTile(z, x, y) {
@@ -209,12 +211,13 @@ function fetchTile(z, x, y) {
 }
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
-export async function open({ dpr = 1, guest = false, width = 440, height = 956, camera = null, log = false } = {}) {
+export async function open({ dpr = 1, guest = false, width = 440, height = 956, camera = null, log = false, init = [] } = {}) {
   const args = ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'];
   if (camera) args.push('--use-file-for-fake-video-capture=' + camera);
   const browser = await chromium.launch({ args, ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {}) });
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dpr, locale: 'ar', timezoneId: 'Asia/Riyadh', geolocation: { latitude: HERE.lat, longitude: HERE.lng, accuracy: 15 }, permissions: ['geolocation', 'microphone', 'camera', 'notifications'], hasTouch: true });
   if (!guest) await ctx.addInitScript((v) => { try { localStorage.setItem('flutter.naslife.session.v2', v); } catch (e) {} }, JSON.stringify(JSON.stringify({ token: 'tok', user: { id: me.id, nickname: me.nickname } })));
+  for (const s of init) await ctx.addInitScript(s);
   const seen = new Map();
   await ctx.route(API + '/**', async (route) => {
     const req = route.request(), u = new URL(req.url()), key = `${req.method()} ${u.pathname}`;
@@ -228,6 +231,11 @@ export async function open({ dpr = 1, guest = false, width = 440, height = 956, 
       const back = (s) => s.split('naslife').join('brew92');
       const url2 = u.origin + back(u.pathname) + back(u.search);
       const changed = url2 !== req.url();
+      const okJson = (o) => route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify(o) });
+      const lk = key.match(/^POST \/mapposts\/([0-9a-f-]{36})\/like$/), lp = lk && byId(POSTS)(lk[1]);
+      if (lp) { lp.liked = !lp.liked; lp.likes += lp.liked ? 1 : -1; return okJson({ ok: true, liked: lp.liked, likes: lp.likes }); }
+      const rk = key.match(/^(POST|DELETE) \/moments\/([0-9a-f-]{36})\/react$/);
+      if (rk && byId(POSTS)(rk[2])) { let emoji = null; try { emoji = rk[1] === 'POST' ? JSON.parse(req.postData() || '{}').emoji ?? null : null; } catch (e) {} const counts = { ...REACTS }; if (emoji) counts[emoji] = (counts[emoji] || 0) + 1; return okJson({ counts, mine: emoji }); }
       if (req.method() !== 'GET') { const pd = req.postData(); return route.continue({ ...(changed ? { url: url2 } : {}), ...(pd && pd.includes('naslife') ? { postData: pd.split('biz-naslife').join('biz-brew92').split('naslife-').join('brew92-') } : {}) }); }
       if (u.pathname === '/live/wait') { await new Promise((r) => setTimeout(r, 20000)); return route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify({ seq: Number(u.searchParams.get('after')) || 0, events: [] }) }).catch(() => {}); }
       let fn = exact[key], m = null;
